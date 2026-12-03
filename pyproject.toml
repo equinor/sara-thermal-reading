@@ -24,8 +24,9 @@ dependencies = [
     "matplotlib",
     "opentelemetry-api",
     "opentelemetry-sdk",
-    "opentelemetry-exporter-otlp",
-    "mpl-point-clicker"
+    "opentelemetry-exporter-otlp-proto-http",
+    "mpl-point-clicker",
+    "sara-workflows[blob,telemetry]==0.1.0",
 ]
 
 [project.optional-dependencies]
