@@ -1,13 +1,11 @@
 from dotenv import load_dotenv
 from pydantic import Field
-from pydantic_settings import BaseSettings
+from sara_workflows.settings import WorkflowSettings
 
 load_dotenv()
 
 
-class Settings(BaseSettings):
-    SOURCE_STORAGE_CONNECTION_STRING: str = Field(default="")
-    DESTINATION_STORAGE_CONNECTION_STRING: str = Field(default="")
+class Settings(WorkflowSettings):
     REFERENCE_STORAGE_CONNECTION_STRING: str = Field(default="")
     REFERENCE_IMAGE_TIFF_FILENAME: str = Field(default="reference_image.tiff")
     REFERENCE_IMAGE_JPG_FILENAME: str = Field(default="reference_image.jpeg")
@@ -20,8 +18,6 @@ class Settings(BaseSettings):
         default=0.1
     )  # 100% Confidence above this
     OTEL_SERVICE_NAME: str = Field(default="sara-thermal-reading")
-    OTEL_EXPORTER_OTLP_ENDPOINT: str = Field(default="http://localhost:4317")
-    OTEL_EXPORTER_OTLP_PROTOCOL: str = Field(default="grpc")
 
 
 settings = Settings()

@@ -6,6 +6,7 @@ from dataclasses import dataclass
 import cv2
 import numpy as np
 from numpy.typing import NDArray
+from sara_workflows.blob_storage_location import BlobStorageLocation
 
 from sara_thermal_reading.config.settings import settings
 from sara_thermal_reading.file_io.blob import BlobStore
@@ -20,7 +21,6 @@ from sara_thermal_reading.image_processing.convert_thermal_to_uint8 import (
 from sara_thermal_reading.image_processing.find_temperature_in_polygon import (
     find_temperature_in_polygon,
 )
-from sara_thermal_reading.models.blob_storage_location import BlobStorageLocation
 from sara_thermal_reading.visualization.create_annotated_thermal_visualization import (
     create_annotated_thermal_visualization,
 )
@@ -172,6 +172,7 @@ def run_thermal_reading_workflow(
     anonymized_blob_store = BlobStore(
         installation_code=anonymized_blob_storage_location.blob_container,
         connection_string=settings.SOURCE_STORAGE_CONNECTION_STRING,
+        storage_account=settings.SOURCE_STORAGE_ACCOUNT,
     )
     source_image: np.ndarray = anonymized_blob_store.download_thermal_tiff(
         blob_name=anonymized_blob_storage_location.blob_name
@@ -190,6 +191,7 @@ def run_thermal_reading_workflow(
     visualized_blob_store = BlobStore(
         installation_code=visualized_blob_storage_location.blob_container,
         connection_string=settings.DESTINATION_STORAGE_CONNECTION_STRING,
+        storage_account=settings.DESTINATION_STORAGE_ACCOUNT,
     )
     visualized_blob_store.upload_jpg(
         annotated_image, blob_name=visualized_blob_storage_location.blob_name

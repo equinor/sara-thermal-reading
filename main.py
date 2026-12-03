@@ -4,21 +4,21 @@ import typer
 from opentelemetry import trace
 from opentelemetry.trace import Status, StatusCode
 from pydantic import BaseModel, ConfigDict, Field
-
-from sara_thermal_reading.cli_inputs import (
+from sara_workflows.blob_storage_location import BlobStorageLocation
+from sara_workflows.cli_inputs import (
     parse_extras,
     parse_input_blob_storage_locations,
     parse_output_blob_storage_location,
 )
-from sara_thermal_reading.config.logger import setup_logger
-from sara_thermal_reading.config.open_telemetry import setup_open_telemetry
+from sara_workflows.logger import setup_logger
+from sara_workflows.open_telemetry import setup_open_telemetry
+
 from sara_thermal_reading.config.settings import settings
 from sara_thermal_reading.main_thermal_workflow import run_thermal_reading_workflow
-from sara_thermal_reading.models.blob_storage_location import BlobStorageLocation
 
 setup_logger()
 logger = logging.getLogger(__name__)
-setup_open_telemetry()
+setup_open_telemetry(settings.OTEL_SERVICE_NAME, settings.OTEL_EXPORTER_OTLP_ENDPOINT)
 tracer = trace.get_tracer(settings.OTEL_SERVICE_NAME)
 
 
@@ -74,13 +74,18 @@ def run_thermal_reading(
         ),
     ),
 ) -> None:
-    anonymized_location = parse_input_blob_storage_locations(
-        input_blob_storage_locations
-    )[0]
-    visualized_location = parse_output_blob_storage_location(
-        output_blob_storage_location
-    )
-    parsed_extras = parse_extras(extras, ExtrasModel)
+    try:
+        anonymized_location = parse_input_blob_storage_locations(
+            input_blob_storage_locations,
+            BlobStorageLocation,
+            single_image_analyzer="sara-thermal-reading",
+        )[0]
+        visualized_location = parse_output_blob_storage_location(
+            output_blob_storage_location, BlobStorageLocation
+        )
+        parsed_extras = parse_extras(extras, ExtrasModel)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
     reference_image_location = parsed_extras.reference_image_blob_storage_location
     reference_polygon = [
         (point.x, point.y) for point in parsed_extras.reference_polygon

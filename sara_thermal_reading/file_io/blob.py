@@ -4,9 +4,10 @@ from io import BytesIO
 from typing import List
 
 import numpy as np
-from azure.storage.blob import BlobServiceClient, ContainerClient, ContentSettings
+from azure.storage.blob import ContainerClient, ContentSettings
 from numpy.typing import NDArray
 from PIL import Image, ImageFile
+from sara_workflows.blob_io import build_blob_service_client
 
 from sara_thermal_reading.file_io.tiff_loader import load_thermal_tiff_from_bytes
 
@@ -14,9 +15,11 @@ logger = logging.getLogger(__name__)
 
 
 class BlobStore:
-    def __init__(self, installation_code: str, connection_string: str) -> None:
-        blob_service_client = BlobServiceClient.from_connection_string(
-            connection_string
+    def __init__(
+        self, installation_code: str, connection_string: str, storage_account: str = ""
+    ) -> None:
+        blob_service_client = build_blob_service_client(
+            storage_account, connection_string
         )
         self.container_client: ContainerClient = (
             blob_service_client.get_container_client(installation_code)
@@ -27,16 +30,7 @@ class BlobStore:
         cls, installation_code: str, account_name: str
     ) -> "BlobStore":
         """Create a BlobStore using DefaultAzureCredential (az login)."""
-        from azure.identity import DefaultAzureCredential
-
-        credential = DefaultAzureCredential()
-        account_url = f"https://{account_name}.blob.core.windows.net"
-        blob_service_client = BlobServiceClient(account_url, credential=credential)
-        instance = cls.__new__(cls)
-        instance.container_client = blob_service_client.get_container_client(
-            installation_code
-        )
-        return instance
+        return cls(installation_code, "", account_name)
 
     def list_blobs_by_prefix(self, prefix: str) -> List[str]:
         """
