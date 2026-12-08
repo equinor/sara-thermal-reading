@@ -2,6 +2,39 @@
 
 The **SARA Thermal Reading** provides an automated process to get the temerature in a chosen polygon in a thermal image.
 
+The same image also converts raw thermal files to viewable images, see [Thermal conversion](#thermal-conversion).
+
+## Thermal conversion
+
+`convert_main.py` is a second entrypoint in the same image, run by SARA's `thermal-conversion` workflow
+(`python3 convert_main.py`). It takes the same
+`--input-blob-storage-locations`, `--output-blob-storage-location`, `--extras` and
+`--result-output-file` options as `main.py`, and picks the conversion from the input extension:
+
+| Input            | Written to `--output-blob-storage-location` | Written to `tiffBlobStorageLocation`         |
+| ---------------- | ------------------------------------------- | -------------------------------------------- |
+| `.fff`           | Heatmap JPEG                                | Temperature TIFF (°C, float32)               |
+| `.tif` / `.tiff` | Heatmap JPEG                                | The input TIFF, unchanged                    |
+| `.mono16`        | Min-max normalized 8-bit PNG                | Nothing                                      |
+
+`tiffBlobStorageLocation` in `--extras` is required for FFF and TIFF input and ignored for mono16.
+The result file contains `outputBlobStorageLocation`. The input must be in `SOURCE_STORAGE_ACCOUNT` (raw) and the outputs in
+`DESTINATION_STORAGE_ACCOUNT` (anonymized). Thermal images are not person-masked.
+
+```bash
+python3 convert_main.py \
+  --input-blob-storage-locations '[{"storageAccount": "raw", "blobContainer": "kaa", "blobName": "thermal.fff"}]' \
+  --output-blob-storage-location '{"storageAccount": "anon", "blobContainer": "kaa", "blobName": "thermal.jpg"}' \
+  --extras '{"tiffBlobStorageLocation": {"storageAccount": "anon", "blobContainer": "kaa", "blobName": "thermal.tiff"}}' \
+  --result-output-file /tmp/result.json
+```
+
+To convert an `.fff` blob to `.tiff` in the same container with your `az login` identity:
+
+```bash
+uv run convert-fff-to-tiff --storage-account "$STORAGE_ACCOUNT" --container "$BLOB_CONTAINER" --filename "thermal/session-001.fff"
+```
+
 ## Dependencies
 
 The dependencies used for this package are listed in `pyproject.toml` and pinned in `uv.lock`. This ensures our builds are predictable and deterministic. This project uses [uv](https://docs.astral.sh/uv/) for dependency management:
