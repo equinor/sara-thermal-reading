@@ -18,7 +18,7 @@ dependencies = [
     "pydantic",
     "pydantic-settings",
     "pathlib",
-    "opencv-python",
+    "opencv-python-headless",
     "tifffile",
     "typer",
     "matplotlib",
@@ -27,7 +27,12 @@ dependencies = [
     "opentelemetry-exporter-otlp-proto-http",
     "mpl-point-clicker",
     "sara-workflows[blob,telemetry]==0.1.0",
+    "flirpy==0.3.0",
+    "six", # Undeclared dependency required by flirpy
 ]
+
+[project.scripts]
+convert-fff-to-tiff = "sara_thermal_reading.convert_fff_to_tiff_cli:main"
 
 [project.optional-dependencies]
 dev = [
@@ -60,7 +65,7 @@ strict_optional = true
 disallow_untyped_calls = true
 disallow_untyped_defs = true
 disallow_incomplete_defs = true
-files = ["sara_thermal_reading", "utils_cli.py", "main.py"]
+files = ["sara_thermal_reading", "utils_cli.py", "main.py", "convert_main.py"]
 
 [tool.isort]
 profile = "black"
