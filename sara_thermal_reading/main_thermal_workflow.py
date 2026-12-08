@@ -1,4 +1,3 @@
-import json
 import logging
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -141,8 +140,7 @@ def run_thermal_reading_workflow(
     visualized_blob_storage_location: BlobStorageLocation,
     reference_image_blob_storage_location: BlobStorageLocation,
     reference_polygon: Sequence[tuple[float, float]],
-    result_output_file: str,
-) -> None:
+) -> dict[str, object]:
     logger.info("Starting run thermal reading workflow")
     logger.info(
         "Loading reference image with %d supplied polygon vertices",
@@ -200,15 +198,9 @@ def run_thermal_reading_workflow(
         f"Uploaded annotated thermal image to visualized storage account: {visualized_blob_storage_location.blob_container}/{visualized_blob_storage_location.blob_name}"
     )
 
-    with open(result_output_file, "w") as file:
-        result = {
-            "temperature": float(temperature),
-            "confidence": float(matching_confidence),
-            "outputBlobStorageLocation": {
-                "storageAccount": visualized_blob_storage_location.storage_account,
-                "blobContainer": visualized_blob_storage_location.blob_container,
-                "blobName": visualized_blob_storage_location.blob_name,
-            },
-        }
-        json.dump(result, file)
-        logger.info(f"Temperature: {temperature} written to {result_output_file}")
+    logger.info(f"Temperature: {temperature}")
+    return {
+        "temperature": float(temperature),
+        "confidence": float(matching_confidence),
+        "outputBlobStorageLocation": visualized_blob_storage_location,
+    }
