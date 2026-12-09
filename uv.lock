@@ -1745,7 +1745,7 @@ requires-dist = [
     { name = "pydantic-settings" },
     { name = "pytest", marker = "extra == 'dev'" },
     { name = "python-dotenv" },
-    { name = "sara-workflows", extras = ["blob", "telemetry"], specifier = "==0.1.0" },
+    { name = "sara-workflows", extras = ["blob", "telemetry"], specifier = "==0.1.1" },
     { name = "six" },
     { name = "tifffile" },
     { name = "typer" },
@@ -1755,15 +1755,15 @@ provides-extras = ["dev"]
 
 [[package]]
 name = "sara-workflows"
-version = "0.1.0"
+version = "0.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pydantic" },
     { name = "pydantic-settings" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/80/2b/fa62d4237195e1aaa4271aeecd77c8f57ca0b243d6eca26208b0158f27b3/sara_workflows-0.1.0.tar.gz", hash = "sha256:a0c75f04637f0d4012817b6c219f2e4265723a14cedef17caa7ca9dd1621cf36", size = 74297, upload-time = "2026-12-02T12:50:14.016Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/de/c3/7f5b543b65b38ab136544af7bb31fb5f6cfdb39f4270a29a604d61d33660/sara_workflows-0.1.1.tar.gz", hash = "sha256:a7f4a6dd31abdc952419300bd8aa077fe6bc0e95e6523579676cbae8ae4b2472", size = 78190, upload-time = "2026-12-09T08:11:31.856Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/db/d6/9ed247a95c6593fd60d4d48e171c13d05dfb1ed0c6d5c0deb40e0bda61e2/sara_workflows-0.1.0-py3-none-any.whl", hash = "sha256:7dffade7881b9a14a15fa117303e9c92b2fc074359f71c73a3566182e6790a89", size = 8097, upload-time = "2026-12-02T12:50:12.867Z" },
+    { url = "https://files.pythonhosted.org/packages/a2/e3/f40ccb1f9a6d71a3bc4cd0ddd5263d9b4c69820293f046363e0c706284c1/sara_workflows-0.1.1-py3-none-any.whl", hash = "sha256:67442e279ca2fd5a4e10aabc991f77691fddc0cbedda7ebc738f7f9539961085", size = 10910, upload-time = "2026-12-09T08:11:30.764Z" },
 ]
 
 [package.optional-dependencies]
