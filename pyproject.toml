@@ -27,7 +27,7 @@ dependencies = [
     "opentelemetry-exporter-otlp-proto-http",
     "mpl-point-clicker",
     "sara-workflows[blob,telemetry]==0.1.0",
-    "flirpy==0.3.0",
+    "flirpy==0.6.2",
     "six", # Undeclared dependency required by flirpy
 ]
 
